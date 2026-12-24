@@ -1,0 +1,16 @@
+[package]
+name = "simulasi-alur-surat"
+version = "1.0.0"
+edition = "2021"
+description = "Simulasi latihan alur surat dan arsip kantor pemerintah. Bukan aplikasi resmi."
+publish = false
+
+# Tanpa pustaka tambahan, supaya hasilnya kecil dan cepat dirakit.
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
