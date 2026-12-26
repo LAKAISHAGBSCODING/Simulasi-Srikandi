@@ -99,6 +99,7 @@ document.addEventListener('click',v=>{const b=v.target.closest('button');if(!v.t
  if(D.salin!=null){try{navigator.clipboard.writeText(D.salin).catch(()=>{})}catch{}b.classList.add('ok');b.title='Tersalin';return}
  if(D.buang!=null){const L=b.closest('.lb');L.querySelector('input').value='';b.hidden=true;L.querySelector('.drop').textContent='Klik di sini atau Browse untuk memilih file contoh.';return}
  if(D.buku!=null){S.bk=+D.buku;msg='';draw();scrollTo(0,0);return}
+ if(D.or){orPilih=D.or;document.querySelectorAll('[data-or]').forEach(x=>x.setAttribute('aria-pressed',x==b));$('orIsi').innerHTML=kisah(D.or);$('orIsi').scrollIntoView({block:'nearest'});return}
  if(D.ke){const q=$(D.ke);q.scrollIntoView();q.focus({preventScroll:true});return}
  if(D.coba){const[o,r,m]=D.coba.split('|'),a=ada(o);if(!a||!a.h.includes(r)||!akt('akun',o)){b.textContent='Akun '+o+' sedang tidak punya hak akses ini';return}S.p=o;S.in=1;S.r=r;S.bk=0;go(m);msg='';draw();scrollTo(0,0);return}
  if(b.id=='pindah'){S.pd=1;jendelaPindah();return}
