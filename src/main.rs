@@ -1,7 +1,7 @@
 // Simulasi alur surat, versi ringan tanpa internet.
 //
 // Program ini membuka satu halaman web di 127.0.0.1 (hanya bisa diakses dari
-// laptop ini) dan menyimpan progres ke progres.json di folder tempat program
+// komputer ini) dan menyimpan progres ke progres.json di folder tempat program
 // dijalankan. Program berhenti sendiri setelah jendelanya ditutup.
 #![windows_subsystem = "windows"]
 
