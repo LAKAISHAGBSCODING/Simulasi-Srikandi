@@ -4,7 +4,7 @@
 
 Langsung jalan di browser laptop atau HP, tanpa akun dan tanpa memasang apa pun.
 
-Latihan memakai alur surat dan arsip kantor pemerintah, dengan 7 peran, 13 misi, dan panduan lengkap. Setiap misi punya surat atau dokumen contoh yang bisa dibaca.
+Latihan memakai alur surat dan arsip kantor pemerintah, dengan 7 peran, 13 misi, dan panduan lengkap. Setiap misi punya surat atau dokumen contoh yang bisa dibaca. Ada juga tanya jawab per peran yang jalan tanpa AI dan tanpa internet.
 
 **Ini bukan aplikasi resmi.** Aplikasi aslinya, SRIKANDI, dibuat oleh Arsip Nasional Republik Indonesia (ANRI) bersama Kementerian PANRB, Kementerian Kominfo (sekarang Komdigi), dan BSSN. Semua nama dan surat di sini hanya contoh. Jangan masukkan data asli.
 
@@ -34,6 +34,7 @@ Versi Rust menyimpan progres ke `progres.json` di folder tempat program dijalank
 | `web/bagian/3-surat-contoh.js` | Isi surat contoh dan petunjuk misi |
 | `web/bagian/3-detail-surat.js` | Detail surat, formulir, konfirmasi |
 | `web/bagian/4-penjelasan.js` | Panduan lengkap |
+| `web/bagian/4-tanya.js` | Tanya jawab otomatis, mencari jawaban di panduan |
 | `web/bagian/5-aksi.js` | Aturan dan tombol |
 | `web/index.html` | Gabungan semuanya, dibuat otomatis oleh `build.rs` |
 | `src/main.rs` | Program Rust |

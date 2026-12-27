@@ -1,7 +1,7 @@
 // Menggabungkan bagian-bagian di web/bagian menjadi satu halaman: web/index.html
 use std::fs;
 
-const JS: [&str; 6] = ["1-data", "2-halaman", "3-surat-contoh", "3-detail-surat", "4-penjelasan", "5-aksi"];
+const JS: [&str; 7] = ["1-data", "2-halaman", "3-surat-contoh", "3-detail-surat", "4-penjelasan", "4-tanya", "5-aksi"];
 
 fn main() {
     println!("cargo:rerun-if-changed=web/bagian");

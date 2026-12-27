@@ -79,7 +79,7 @@ function draw(){pas();
  $('panel').className=S.m=='dash'||document.querySelector('.kep')?'polos':'';
  cip();(document.querySelector('.atas .md button')||document.querySelector('.md input:not([readonly]):not([type=radio]),.md textarea,.md button'))?.focus();msg=gagal=''}
 function run(a,d,id){const b=JSON.stringify(S.s);msg=gagal='';const di=S.m+S.o;const er=A[a](d,id);if(typeof er=='string')return er;if(!er){S.h.push(b);S.h=S.h.slice(-20);S.s.log.unshift({p:S.p,t:msg,w:new Date().toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})});S.s.log=S.s.log.slice(0,50)}draw();if(di!=S.m+S.o)scrollTo(0,0)}
-document.addEventListener('submit',v=>{v.preventDefault();const f=v.target,d=Object.fromEntries([...new FormData(f)].map(([k,x])=>[k,f.querySelector(`.ms input[name="${k}"]`)?pecah(x):x.trim()])),E=f.querySelector('.err');
+document.addEventListener('submit',v=>{v.preventDefault();if(v.target.id=='tnF'){kirimTanya($('tnT').value);return}const f=v.target,d=Object.fromEntries([...new FormData(f)].map(([k,x])=>[k,f.querySelector(`.ms input[name="${k}"]`)?pecah(x):x.trim()])),E=f.querySelector('.err');
  const rk=[...f.querySelectorAll('.rd')].find(r=>!r.querySelector(':checked')),kosong=[...f.elements].find(x=>x.dataset.w!=null&&!x.value.trim())||rk?.querySelector('input');
  if(kosong){E.textContent='Isi dulu: '+(kosong.type=='radio'?kosong.closest('.lb'):kosong.closest('label,.lb')).firstElementChild.textContent.replace('*','').trim()+'.';(kosong.type=='hidden'?kosong.previousElementSibling:kosong).focus();return}
  const er=run(f.dataset.a,d,f.dataset.id);if(er)E.textContent=er});
@@ -87,12 +87,15 @@ const saring=w=>{const q=[...w.querySelectorAll('[data-cari]')],lim=+w.querySele
 document.addEventListener('input',v=>{const t=v.target;if(t.name=='tipe'&&t.form?.dataset.a=='konsep'){const q=[...t.form.elements].filter(x=>x.name&&x.type!='radio'&&x.name!='no'&&!x.readOnly).map(x=>[x.name,x.value]);S.o=t.value=='Naskah Final'?'final':null;draw();const F=document.querySelector('form[data-a=konsep]').elements;q.forEach(([n,w])=>{if(F[n])F[n].value=w});cip();document.querySelector('[name=tipe]:checked').focus();return}const E=t.closest('form')?.querySelector('.err');if(E)E.textContent='';const w=t.closest('.tb');if(w)saring(w);
  if(t.name=='k'&&t.form?.dataset.a=='berkas'){const k=S.s.klas.find(x=>x.k==t.value),F=t.form.elements;F.ra.value=k?k.a+' tahun':'';F.ri.value=k?k.i+' tahun':'';F.pa.value=k?.x||'';F.kn.value=k?k.km||'Biasa':'';F.nb.value=k?S.s.berkas.filter(b=>b.k==k.k).length+1:''}
  if(/^(k|jenis|sifat|via)$/.test(t.name)&&t.form?.dataset.a=='konsep'&&t.form.elements.no.dataset.ambil){t.form.elements.no.value='';delete t.form.elements.no.dataset.ambil}});
-document.addEventListener('change',v=>{const t=v.target,f=t.form;if(t.dataset.ms!=null&&t.value){const h=t.nextElementSibling;h.value=uniq([...pecah(h.value),t.value]).join('|');t.value='';cip()}
+document.addEventListener('change',v=>{const t=v.target,f=t.form;if(t.id=='tnR'){pilihTanya(t.value);return}if(t.dataset.ms!=null&&t.value){const h=t.nextElementSibling;h.value=uniq([...pecah(h.value),t.value]).join('|');t.value='';cip()}
  if(t.name=='gr'&&f){const g=[...S.s.gr.gtuj,...S.s.gr.gdis].find(g=>g.n==t.value);if(g)f.querySelectorAll('.ms').forEach(m=>{const h=m.querySelector('input');if(!/^(ke|lain)$/.test(h.name))return;const O=[...m.querySelector('select').options].map(o=>o.value);h.value=uniq([...pecah(h.value),...g.a.filter(n=>O.includes(n))]).join('|')});cip()}});
 document.addEventListener('reset',v=>setTimeout(()=>{v.target.querySelectorAll('.ms input').forEach(h=>h.value='');v.target.querySelectorAll('[data-buang]:not([hidden])').forEach(b=>b.click());cip()}));
-document.addEventListener('keydown',v=>{if(v.key!='Escape')return;if(!$('mejaP').hidden){$('mejaP').hidden=true;$('mejaB').hidden=false;document.body.classList.remove('dm');return}if($('pindahW')){aksiPindah('tutup');return}if($('msg').firstChild)$('msg').innerHTML='';else if(document.querySelector('#isi .md')){if(S.j)S.j=null;else S.o=S.hp=S.dlg=S.lap=null;draw()}else document.querySelectorAll('.pop[open],#profil[open]').forEach(x=>x.open=false)});
+document.addEventListener('keydown',v=>{if(v.key!='Escape')return;if(!$('tanya').hidden){bukaTanya(0);return}if(!$('mejaP').hidden){$('mejaP').hidden=true;$('mejaB').hidden=false;document.body.classList.remove('dm');return}if($('pindahW')){aksiPindah('tutup');return}if($('msg').firstChild)$('msg').innerHTML='';else if(document.querySelector('#isi .md')){if(S.j)S.j=null;else S.o=S.hp=S.dlg=S.lap=null;draw()}else document.querySelectorAll('.pop[open],#profil[open]').forEach(x=>x.open=false)});
 document.addEventListener('click',v=>{const b=v.target.closest('button');if(!v.target.closest('#profil'))$('profil').open=false;document.querySelectorAll('.pop[open]').forEach(p=>{if(!p.contains(v.target))p.open=false});if(!b)return;const D=b.dataset;
  if(b.id=='mejaB'||b.id=='mejaT'){const T=b.id=='mejaT';$('mejaP').hidden=T;$('mejaB').hidden=!T;document.body.classList.toggle('dm',!T);(T?$('mejaB'):$('mejaT')).focus();return}
+ if(D.tny!=null){bukaTanya(+D.tny);return}
+ if(D.tnr){pilihTanya(D.tnr);return}
+ if(D.tnq){kirimTanya(D.tnq);return}
  if(D.ok!=null){$('msg').innerHTML='';return}
  if(D.total!=null){const w=b.closest('.tb'),n=[...w.querySelectorAll('tbody tr')].filter(r=>!r.hidden&&r.cells.length>1).length;b.textContent='Total: '+n+' data';return}
  if(D.sta!=null){S.sta=1;draw();return}
@@ -104,7 +107,7 @@ document.addEventListener('click',v=>{const b=v.target.closest('button');if(!v.t
  if(D.buku!=null){S.bk=+D.buku;msg='';draw();scrollTo(0,0);return}
  if(D.or){orPilih=D.or;document.querySelectorAll('[data-or]').forEach(x=>x.setAttribute('aria-pressed',x==b));$('orIsi').innerHTML=kisah(D.or);$('orIsi').scrollIntoView({block:'nearest'});return}
  if(D.ke){const q=$(D.ke);q.scrollIntoView();q.focus({preventScroll:true});return}
- if(D.coba){const[o,r,m]=D.coba.split('|'),a=ada(o);if(!a||!a.h.includes(r)||!akt('akun',o)){b.textContent='Akun '+o+' sedang tidak punya hak akses ini';return}S.p=o;S.in=1;S.r=r;S.bk=0;go(m);msg='';draw();scrollTo(0,0);return}
+ if(D.coba){const[o,r,m]=D.coba.split('|'),a=ada(o);if(!a||!a.h.includes(r)||!akt('akun',o)){b.textContent='Akun '+o+' sedang tidak punya hak akses ini';return}if(b.closest('#tanya')&&innerWidth<1000)bukaTanya(0);S.p=o;S.in=1;S.r=r;S.bk=0;go(m);msg='';draw();scrollTo(0,0);return}
  if(b.id=='pindah'){S.pd=1;jendelaPindah();return}
  if(D.pd!=null){aksiPindah(D.pd);return}
  if(D.orang){S.p=S.s.akun[D.orang].n;S.in=1;S.r=aku().h[0];go('dash');msg='';draw();scrollTo(0,0)}
