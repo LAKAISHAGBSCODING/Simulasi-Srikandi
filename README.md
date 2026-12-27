@@ -4,7 +4,7 @@
 
 Langsung jalan di browser laptop atau HP, tanpa akun dan tanpa memasang apa pun.
 
-Latihan memakai alur surat dan arsip kantor pemerintah, dengan 5 peran, 13 misi, dan penjelasan dari nol.
+Latihan memakai alur surat dan arsip kantor pemerintah, dengan 7 peran, 13 misi, dan penjelasan dari nol.
 
 **Ini bukan aplikasi resmi.** Aplikasi aslinya, SRIKANDI, dibuat oleh Arsip Nasional Republik Indonesia (ANRI) bersama Kementerian PANRB, Kementerian Kominfo (sekarang Komdigi), dan BSSN. Semua nama dan surat di sini hanya contoh. Jangan masukkan data asli.
 

@@ -1,5 +1,5 @@
 const $=i=>document.getElementById(i),e=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const H={adminI:'Administrator Instansi',admin:'Administrator Satker',catat:'Pencatat Surat Satker',tu:'TU/Sekretaris',user:'User'};
+const H={adminI:'Administrator Instansi',admin:'Administrator Satker',catatU:'Pencatat Surat Utama',catat:'Pencatat Surat Satker',arsip:'Unit Kearsipan',tu:'TU/Sekretaris',user:'User'};
 // Menu: [id, kelompok, subkelompok, nama]
 const PA='Penciptaan Arsip',MS='Master',IK='Instrumen Kearsipan',PL='Pemeliharaan Arsip';
 const D=['dash','','','Beranda'],nm=a=>a.map(([i,t])=>[i,PA,'Naskah Masuk',t]),nk=a=>a.map(([i,t])=>[i,PA,'Naskah Keluar',t]),td=a=>a.map(([i,t])=>[i,IK,'Tata Naskah Dinas',t]);
@@ -10,31 +10,33 @@ const UJ=[['jabatan',MS,'Pengguna','Jabatan'],['akun',MS,'Pengguna','Daftar Peng
 const R={
  adminI:[D,UK,['logo',MS,'Instansi','Logo Instansi'],...UJ,PM],
  admin:[D,UK,...UJ,PM],
+ catatU:[D,...nm(RM),...nk([['dafK','Daftar Naskah Keluar'],['logK','Log Naskah Keluar']]),...td([['tpl','Template Naskah'],['jenis','Jenis Naskah Dinas'],['nomor','Penomoran Otomatis']])],
  catat:[D,...nm(RM),...nk([['dafK','Daftar Naskah Keluar'],['logK','Log Naskah Keluar']]),...PG,['klas',IK,'Klasifikasi Arsip','Klasifikasi'],['pa',IK,'Klasifikasi Arsip','Penyusutan Akhir'],['kb',IK,'Klasifikasi Arsip','Kategori Berkas'],['kk',IK,'Klasifikasi Arsip','Klasifikasi Keamanan'],...td([['tpl','Template Naskah'],['jenis','Jenis Naskah Dinas'],['sifat','Sifat Naskah Dinas'],['ins','Instruksi Disposisi'],['nomor','Penomoran Otomatis']]),BA,BM],
+ arsip:[D,['klas',IK,'Klasifikasi Arsip','Klasifikasi'],...td([['tpl','Template Naskah'],['jenis','Jenis Naskah Dinas'],['sifat','Sifat Naskah Dinas'],['ins','Instruksi Disposisi']]),PM,BA],
  tu:[D,...nm([RM[0],RM[1],TL[0],RM[2],...TL.slice(1)]),...nk([['regK','Registrasi Naskah Keluar'],['dafK','Daftar Naskah Keluar'],['pemK','Pemberkasan Naskah Keluar'],['logK','Log Naskah Keluar'],['ttd','Tandatangan Naskah']]),...PG,...td([['tpl','Template Naskah'],['nomor','Penomoran Otomatis']]),BA,BM],
  user:[D,...nm([['terima','Daftar Naskah Masuk'],...TL]),...nk([['regK','Registrasi Naskah Keluar'],['dafK','Daftar Naskah Keluar'],['logK','Log Naskah Keluar'],['verif','Verifikasi Naskah'],['ttd','Tandatangan Naskah']]),...PG,...td([['tpl','Template Naskah']]),BA]};
 const M=[
- ['Ratna','admin','jabatan','Buat jabatan baru untuk Siti','Klik Tambah Baru. Jabatan harus ada sebelum akunnya. Buku Admin Satker hlm. 11'],
- ['Ratna','admin','akun','Buat akun untuk Siti','Pilih jabatan yang baru kamu buat. Buku Admin Satker hlm. 12–13'],
- ['Joko','catat','klas','Tambahkan satu kode klasifikasi','Contoh: HM.01, Undangan rapat. Buku Pencatat hlm. 21–22'],
- ['Lina','tu','regM','Catat surat undangan, lalu kirim ke Pak Arif','Setelah Simpan, klik ikon mata di Log Naskah Masuk, lalu Kirim Naskah. Buku TU hlm. 25–28'],
- ['Pak Arif','user','terima','Teruskan surat itu ke Budi','Klik ikon mata, klik Tindak Lanjut di kanan atas, lalu pilih yang tepat. Buku User hlm. 30–35'],
- ['Budi','user','regK','Buat surat balasan dan kirim konsepnya','Setelah Simpan, klik ikon mata di Log Naskah Keluar, lalu Kirim Konsep. Buku User hlm. 36–38'],
- ['Dewi','user','verif','Periksa konsep dan setujui','Klik ikon mata, lalu ikon pensil di Daftar Verifikator. Catatan wajib diisi. Kalau Ditolak, klik Teruskan, Ke Konseptor. Buku User hlm. 39'],
- ['Pak Arif','user','ttd','Tanda tangani, lalu kirim surat','Klik ikon mata, lalu ikon pensil di Daftar Penandatangan. Isi Form TTE dengan latihan123, lalu klik Pilih Aksi, Kirim Naskah. Buku User hlm. 40'],
- ['Budi','user','Disposisi','Tutup tugas lewat Penyelesaian','Klik ikon mata pada disposisi, lalu Penyelesaian Disposisi. Statusnya berubah jadi Sudah. Buku User hlm. 30'],
- ['Lina','tu','berkas','Masukkan surat ke berkas, lalu kunci','Buat berkas, klik ikon folder di Daftar Naskah Masuk, lalu kunci berkasnya di sini. Buku TU hlm. 39–40'],
+ ['Ratna','admin','jabatan','Buat jabatan baru untuk Siti','Klik Tambah Baru. Jabatan harus ada sebelum akunnya.'],
+ ['Ratna','admin','akun','Buat akun untuk Siti','Pilih jabatan yang baru kamu buat.'],
+ ['Joko','catat','klas','Tambahkan satu kode klasifikasi','Contoh: HM.01, Undangan rapat.'],
+ ['Lina','tu','regM','Catat surat undangan, lalu kirim ke Pak Arif','Setelah Simpan, klik ikon mata di Log Naskah Masuk, lalu Kirim Naskah.'],
+ ['Pak Arif','user','terima','Teruskan surat itu ke Budi','Klik ikon mata, klik Tindak Lanjut di kanan atas, lalu pilih yang tepat.'],
+ ['Budi','user','regK','Buat surat balasan dan kirim konsepnya','Setelah Simpan, klik ikon mata di Log Naskah Keluar, lalu Kirim Konsep.'],
+ ['Dewi','user','verif','Periksa konsep dan setujui','Klik ikon mata, lalu ikon pensil di Daftar Verifikator. Catatan wajib diisi. Kalau Ditolak, klik Teruskan, Ke Konseptor.'],
+ ['Pak Arif','user','ttd','Tanda tangani, lalu kirim surat','Klik ikon mata, lalu ikon pensil di Daftar Penandatangan. Isi Form TTE dengan latihan123, lalu klik Pilih Aksi, Kirim Naskah.'],
+ ['Budi','user','Disposisi','Tutup tugas lewat Penyelesaian','Klik ikon mata pada disposisi, lalu Penyelesaian Disposisi. Statusnya berubah jadi Sudah.'],
+ ['Lina','tu','berkas','Masukkan surat ke berkas, lalu kunci','Buat berkas, klik ikon folder di Daftar Naskah Masuk, lalu kunci berkasnya di sini.'],
  ['Ratna','admin','akun','Beri satu orang dua hak akses','Klik ikon pensil di Daftar Pengguna, lalu centang hak akses kedua. Setelah itu masuk sebagai orangnya dan pakai Ubah Hak Akses.'],
  ['Budi','user','regK','Kirim Naskah Final ke Bu Rina','Pilih Tipe Form Naskah Final dan tujuan Bu Rina. Suratnya masuk otomatis tanpa dicatat TU.'],
  ['Bu Rina','user','terima','Balas lewat Saya Balas','Klik ikon mata, klik Tindak Lanjut, pilih Saya Balas, isi tujuannya Budi, lalu simpan konsepnya.']];
-const orang=()=>[['Ratna','Pengelola Aplikasi',4,['adminI','admin']],['Joko','Petugas Persuratan',4,['catat','user']],['Lina','Staf Tata Usaha',4,['tu','user']],['Budi','Staf Administrasi',4,['user']],['Dewi','Kepala Subbagian',3,['user']],['Pak Arif','Kepala Bidang Umum',2,['user']],['Bu Rina','Kepala Bidang Keuangan',2,['user']],['Kepala Kantor','Kepala Kantor',1,['user']]].map(([n,j,l,h])=>({n,j,l,h}));
+const orang=()=>[['Ratna','Pengelola Aplikasi',4,['adminI','admin']],['Joko','Petugas Persuratan',4,['catat','catatU','user']],['Sinta','Arsiparis',4,['arsip','user']],['Lina','Staf Tata Usaha',4,['tu','user']],['Budi','Staf Administrasi',4,['user']],['Dewi','Kepala Subbagian',3,['user']],['Pak Arif','Kepala Bidang Umum',2,['user']],['Bu Rina','Kepala Bidang Keuangan',2,['user']],['Kepala Kantor','Kepala Kantor',1,['user']]].map(([n,j,l,h])=>({n,j,l,h}));
 const ls0=()=>({jenis:['Undangan','Surat Dinas','Nota Dinas'],sifat:['Biasa','Terbatas','Rahasia'],ins:['Siapkan jawaban','Untuk diketahui','Hadiri dan laporkan'],pa:['Musnah','Permanen'],kb:['Arsip Umum','Arsip Vital','Arsip Terjaga'],kk:['Biasa','Terbatas','Rahasia'],ttdL:['Pak Arif','Bu Rina','Kepala Kantor'],verL:['Dewi'],tuj:['Dinas Contoh','Bu Rina','Kepala Kantor','Pak Arif'],tem:['Kepala Kantor','Dewi']});
 const unit0=()=>[{n:'Bidang Umum',i:'Kantor Contoh'},{n:'Bidang Keuangan',i:'Kantor Contoh'}];
-const JB=['Kepala Kantor','Kepala Bidang Umum','Kepala Bidang Keuangan','Kepala Subbagian','Pengelola Aplikasi','Petugas Persuratan','Staf Administrasi','Staf Tata Usaha'];
+const JB=['Arsiparis','Kepala Kantor','Kepala Bidang Umum','Kepala Bidang Keuangan','Kepala Subbagian','Pengelola Aplikasi','Petugas Persuratan','Staf Administrasi','Staf Tata Usaha'];
 const now=new Date(),mo=now.getMonth(),Y=now.getFullYear(),rom=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][mo],p2=n=>String(n).padStart(2,'0'),today=`${Y}-${p2(mo+1)}-${p2(now.getDate())}`;
 const pn0=(o={})=>['Undangan','Surat Dinas','Nota Dinas'].map(j=>({j,f:o.fmt||'{K}/{N}/{V1}/{M}/{Y}',bl:o.bln||'Romawi',rs:'Tahunan',jp:'Surat Keluar',no:o.no||14,v:[o.v1||'UM','','','','']}));
 const isi0=()=>({ls:ls0(),ju:{},off:{},mt:{},gr:{gtuj:[{n:'Para Kepala Bidang',d:'Semua kepala bidang',a:['Pak Arif','Bu Rina'],t:today}],gtem:[],gdis:[]},tpl:[{j:'Undangan',f:'template-undangan.docx',u:'45 KB'},{j:'Surat Dinas',f:'template-surat-dinas.docx',u:'48 KB'}],man:[],log:[]});
-const start=()=>({v:3,s:{done:[],unit:unit0(),logo:'',jab:[...JB],akun:orang(),...isi0(),pn:pn0(),klas:[{k:'PA.00.01',n:'Audit internal',a:2,i:3,x:'Musnah'},{k:'PA.00.02',n:'Audit tujuan tertentu',a:2,i:3,x:'Permanen'}],masuk:[],keluar:[],berkas:[],id:1},p:'Ratna',r:'admin',m:'dash',o:null,h:[]});
+const start=()=>({v:3,s:{p7:1,done:[],unit:unit0(),logo:'',jab:[...JB],akun:orang(),...isi0(),pn:pn0(),klas:[{k:'PA.00.01',n:'Audit internal',a:2,i:3,x:'Musnah'},{k:'PA.00.02',n:'Audit tujuan tertentu',a:2,i:3,x:'Permanen'}],masuk:[],keluar:[],berkas:[],id:1},p:'Ratna',r:'admin',m:'dash',o:null,h:[]});
 const lalu=n=>{const d=new Date(now);d.setDate(d.getDate()-n);return`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`};
 const isiContoh=s=>{if(s.cth)return s;s.cth=1;const i=()=>s.id++,A1=i(),A2=i(),A3=i(),B1=i(),B2=i(),C=i(),T1=i(),ev=(d,by,v,t)=>[['Dibuat',by,'09.10'],['Dikirim Ke Verifikator',by,'09.15'],['Disetujui Oleh Verifikator 1',v,'10.02'],['Disetujui Oleh Penandatangan 1',t,'11.20'],['Ditandatangani Oleh Penandatangan 1',t,'11.24'],['Naskah Dikirim',t,'11.30']].map(([t,o,w])=>({t,o,w,d}));
  s.masuk.push({id:A1,nama:'Sari Wulandari',jp:'Kepala Bagian Umum',asal:'Badan Contoh',jenis:'Surat Dinas',sifat:'Biasa',no:'100/21/'+Y,tn:lalu(6),td:lalu(5),tgl:lalu(5),hal:'Permohonan data pegawai',isi:'Memohon data pegawai untuk pemutakhiran laporan',ke:'Pak Arif',tb:'',file:'permohonan-data.pdf',kirim:1,baca:1,bc:['Pak Arif'],tl:[{id:T1,j:'Disposisi',dari:'Pak Arif',ke:'Budi',ins:'Siapkan jawaban',p:'Koordinasikan dengan kepegawaian',bw:lalu(3),tgl:lalu(5),jam:'10.15',bc:1,ok:'Data sudah dikirim lewat surat balasan'}]},
@@ -47,10 +49,11 @@ let S=start(),msg='';
 const KEY='simulasi-alur-surat-v1',LOKAL=location.origin=='http://127.0.0.1:47821';
 let tunda=0;const kirimFile=()=>{if(!tunda)return;clearTimeout(tunda);tunda=0;const b=JSON.stringify({...S,h:S.h.slice(-3)});navigator.sendBeacon('/progres',b)||fetch('/progres',{method:'POST',body:b}).catch(()=>{})};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(LOKAL){clearTimeout(tunda);tunda=setTimeout(kirimFile,500)}};
-// Simpanan versi lama tetap bisa dibuka
-const naik=x=>{if(x.v==3){isiContoh(x.s);return x}const n=start(),o=x.s;Object.assign(n.s,{done:o.done||[],unit:o.unit||unit0(),logo:o.logo||'',jab:[...new Set([...JB,...o.jab])],klas:o.klas,berkas:o.berkas||[],id:o.id,pn:pn0(o),ls:{...ls0(),...o.ls}});
+// Simpanan versi lama tetap bisa dibuka. Peran yang baru ditambahkan ikut masuk satu kali saja
+const peran7=s=>{if(s.p7)return s;s.p7=1;if(!s.jab.includes('Arsiparis'))s.jab.push('Arsiparis');if(!s.akun.some(a=>a.n=='Sinta'))s.akun.push(orang().find(a=>a.n=='Sinta'));const j=s.akun.find(a=>a.n=='Joko');if(j?.h.includes('catat')&&!j.h.includes('catatU'))j.h.push('catatU');return s};
+const naik=x=>{if(x.v==3){peran7(isiContoh(x.s));return x}const n=start(),o=x.s;Object.assign(n.s,{done:o.done||[],unit:o.unit||unit0(),logo:o.logo||'',jab:[...new Set([...JB,...o.jab])],klas:o.klas,berkas:o.berkas||[],id:o.id,pn:pn0(o),ls:{...ls0(),...o.ls}});
  for(const a of o.akun){const q=Array.isArray(a)?{n:a[0],j:a[1],l:4,h:[a[2]=='User'?'user':a[2]=='TU/Sekretaris'?'tu':'catat']}:a,i=n.s.akun.findIndex(z=>z.n==q.n);if(i<0)n.s.akun.push(q);else if(!Array.isArray(a))n.s.akun[i]=q}
- n.s.masuk=o.masuk.map(m=>({...m,ke:m.ke||'Pak Arif',tl:(m.tl||[]).map(t=>({...t,dari:t.dari||'Pak Arif',id:t.id||n.s.id++}))}));n.s.keluar=o.keluar.map(k=>({...k,by:k.by||'Budi',v:k.v||'Dewi',t:k.t||(k.tipe=='Naskah Final'?'':'Pak Arif')}));isiContoh(n.s);return n};
+ n.s.masuk=o.masuk.map(m=>({...m,ke:m.ke||'Pak Arif',tl:(m.tl||[]).map(t=>({...t,dari:t.dari||'Pak Arif',id:t.id||n.s.id++}))}));n.s.keluar=o.keluar.map(k=>({...k,by:k.by||'Budi',v:k.v||'Dewi',t:k.t||(k.tipe=='Naskah Final'?'':'Pak Arif')}));n.s.p7=0;peran7(isiContoh(n.s));return n};
 const done=i=>{if(!S.s.done.includes(i))S.s.done.push(i)};
 const tgl=v=>v?new Date(v+'T00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'-';
 const uj=j=>S.s.ju[j]||(/Keuangan/.test(j)?'Bidang Keuangan':j=='Kepala Kantor'?'Kantor Contoh':'Bidang Umum'),akt=(k,n)=>!S.s.off[k+':'+n],setSt=(k,n,v)=>{if(v=='Non Aktif')S.s.off[k+':'+n]=1;else delete S.s.off[k+':'+n]};
