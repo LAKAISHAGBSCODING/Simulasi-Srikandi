@@ -318,7 +318,7 @@ const CARA=Object.fromEntries(Object.entries({
 'k:Konsep':'konsep tuh apa|draft itu maksudnya apa|konseptor siapa sih',
 'i:Tembusan':'maksudnya tembusan apa ya|tembusan itu wajib dibales ga',
 'k:Klasifikasi arsip':'apaan sih klasifikasi arsip itu',
-'k:Naskah':'apa itu berkas|apa itu konseptor|apa itu satker|apa itu nomor referensi|isi ringkas itu apa|apa itu linimasa|apa itu verifikator|apa itu disposisi|penandatangan itu siapa|sifat naskah tuh apa|apa itu penyusutan akhir|arsip terjaga apaan|hal itu diisi apa'
+
 }).map(([k,v])=>[k,v.split('|')]));
 let gudang;
 // Semua bahan jawaban: frasa pencarian, jenis, dan cara menjawabnya
@@ -350,6 +350,8 @@ const jawab=(q,r)=>{const t=q.toLowerCase().trim(),W=kataInti(q),lain=sebutPeran
  if(/\b(jadi|sebagai|pakai akun|pake akun|akunnya|akun|ke akun)\s+(si |punya )?(pak arif|bu rina|kepala kantor|budi|dewi|lina|joko|sinta|ratna|siti)\b/.test(t)&&!/muncul|nongol|ada|hapus|bikin|buat|sampai|sampe|nyampe|suruh|disposisi|tugas|surat/.test(t))return tuju('t:gantiorang');
  {const nm=t.match(NAMA);if(nm&&/siapa|sapa|jabat|tugas|kerja|ngapain|peran/.test(t)&&t.split(/\s+/).length<7&&!/suruh|kasih|ngasih|lempar|buat|bikin|jadi|akun|surat|selesai|beres|kelar/.test(t)){const x=isiGudang().L.find(x=>x.id.startsWith('o:')&&x.n.toLowerCase().includes(nm[0]));if(x)return{...x.j(r,''),z:x,id:x.id}}}
  if(punyaK('orang','akun','pegawai')&&punyaK('berapa','banyak')&&punyaK('peran')&&punyaK('bisa','boleh','punya','pegang'))return tuju('t:satu orang boleh banyak peran');
+ if(/\b(kolom|apa itu|isi|apaan) hal\b|^hal\b.*\b(apa|apaan|diisi|maksud)/.test(t))return tuju('i:Hal');
+ if(/\bpenandatangan(nya)?\b.*\b(siapa|sapa)\b/.test(t)&&t.split(/\s+/).length<5)return tuju('k:Penandatangan');
  // Topik yang jelas di luar panduan
  if(LUAR.test(t)&&!/srikandi|surat|naskah|arsip/.test(t))return{id:'kosong',a:P('Itu di luar panduan ini. Tanya jawab ini khusus soal Srikandi: surat masuk, surat keluar, disposisi, arsip, dan peran.'),l:saran(r),kosong:1};
  if(/\borang|pegawai\b/.test(t)&&/bisa|boleh/.test(t)&&['tu','user','admin','pencatat','unitkearsipan'].filter(w=>W.includes(w)).length>1)return tuju('t:satu orang boleh banyak peran');

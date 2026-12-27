@@ -27,7 +27,7 @@ button.b{background:var(--biru);border-color:var(--biru);color:#fff}button.g{bac
 <main id="buku" hidden></main>
 <style>
 #app{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;padding:16px;align-items:start;min-height:80vh}
-#sisi{width:248px;background:#fff;border-radius:12px;padding:16px 12px}#sisi.off{display:none}
+#sisi{width:248px;background:#fff;border-radius:12px;padding:16px 12px}#sisi.off{display:none}#sisi.off+*{grid-column:1/-1}
 #siapa{display:flex;gap:10px;padding:0 4px 14px;border-bottom:1px solid var(--line);margin-bottom:10px}#siapa i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--map);display:grid;place-items:center;font-style:normal;font-weight:700;color:#0f4f8d}#siapa b,#siapa small{display:block;line-height:1.3}#siapa small{font-size:13px}
 #menu h4{margin:14px 8px 4px;font-size:13px;font-weight:700;color:var(--dim)}
 #menu button,#menu summary{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;text-align:left;border:0;background:none;padding:6px 8px;font-weight:400;line-height:1.25;border-radius:6px;cursor:pointer;color:var(--ink)}
