@@ -87,6 +87,8 @@ const saring=w=>{const q=[...w.querySelectorAll('[data-cari]')],lim=+w.querySele
 document.addEventListener('input',v=>{const t=v.target;if(t.name=='tipe'&&t.form?.dataset.a=='konsep'){const q=[...t.form.elements].filter(x=>x.name&&x.type!='radio'&&x.name!='no'&&!x.readOnly).map(x=>[x.name,x.value]);S.o=t.value=='Naskah Final'?'final':null;draw();const F=document.querySelector('form[data-a=konsep]').elements;q.forEach(([n,w])=>{if(F[n])F[n].value=w});cip();document.querySelector('[name=tipe]:checked').focus();return}const E=t.closest('form')?.querySelector('.err');if(E)E.textContent='';const w=t.closest('.tb');if(w)saring(w);
  if(t.name=='k'&&t.form?.dataset.a=='berkas'){const k=S.s.klas.find(x=>x.k==t.value),F=t.form.elements;F.ra.value=k?k.a+' tahun':'';F.ri.value=k?k.i+' tahun':'';F.pa.value=k?.x||'';F.kn.value=k?k.km||'Biasa':'';F.nb.value=k?S.s.berkas.filter(b=>b.k==k.k).length+1:''}
  if(/^(k|jenis|sifat|via)$/.test(t.name)&&t.form?.dataset.a=='konsep'&&t.form.elements.no.dataset.ambil){t.form.elements.no.value='';delete t.form.elements.no.dataset.ambil}});
+// Kotak tanggal di Buat Laporan menampilkan tulisannya dulu, lalu berubah jadi pemilih tanggal
+document.addEventListener('focusin',v=>{if(v.target.dataset?.tgl!=null)v.target.type='date'});document.addEventListener('focusout',v=>{if(v.target.dataset?.tgl!=null&&!v.target.value)v.target.type='text'});document.addEventListener('click',v=>{if(v.target.dataset?.tgl!=null)try{v.target.showPicker()}catch{}});
 document.addEventListener('change',v=>{const t=v.target,f=t.form;if(ubahBelajar(t))return;if(t.id=='tnR'){pilihTanya(t.value);return}if(t.dataset.ms!=null&&t.value){const h=t.nextElementSibling;h.value=uniq([...pecah(h.value),t.value]).join('|');t.value='';cip()}
  if(t.name=='gr'&&f){const g=[...S.s.gr.gtuj,...S.s.gr.gdis].find(g=>g.n==t.value);if(g)f.querySelectorAll('.ms').forEach(m=>{const h=m.querySelector('input');if(!/^(ke|lain)$/.test(h.name))return;const O=[...m.querySelector('select').options].map(o=>o.value);h.value=uniq([...pecah(h.value),...g.a.filter(n=>O.includes(n))]).join('|')});cip()}});
 document.addEventListener('reset',v=>setTimeout(()=>{v.target.querySelectorAll('.ms input').forEach(h=>h.value='');v.target.querySelectorAll('[data-buang]:not([hidden])').forEach(b=>b.click());cip()}));
@@ -104,7 +106,7 @@ document.addEventListener('click',v=>{const b=v.target.closest('button');if(!v.t
  if(D.lepas!=null){const h=b.closest('.ms').querySelector('input');h.value=pecah(h.value).filter(v=>v!=D.lepas).join('|');cip();return}
  if(D.lihat!=null){$('isi').querySelector('.pdf').scrollIntoView({block:'center'});return}
  if(D.salin!=null){try{navigator.clipboard.writeText(D.salin).catch(()=>{})}catch{}b.classList.add('ok');b.title='Tersalin';return}
- if(D.buang!=null){const L=b.closest('.lb');L.querySelector('input').value='';b.hidden=true;L.querySelector('.drop').textContent='Klik di sini atau Browse untuk memilih file contoh.';return}
+ if(D.buang!=null){const L=b.closest('.lb');L.querySelector('input').value='';b.hidden=true;L.querySelector('.drop').textContent='Untuk menambahkan file, seret ke sini atau klik untuk memilih.';return}
  if(D.buku!=null){S.bk=+D.buku;msg='';draw();scrollTo(0,0);return}
  if(D.or){orPilih=D.or;document.querySelectorAll('[data-or]').forEach(x=>x.setAttribute('aria-pressed',x==b));$('orIsi').innerHTML=kisah(D.or);$('orIsi').scrollIntoView({block:'nearest'});return}
  if(D.ke){const q=$(D.ke);q.scrollIntoView();q.focus({preventScroll:true});return}
