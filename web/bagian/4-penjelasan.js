@@ -2,7 +2,7 @@
 const FT={
 dash:['Halaman pertama setelah masuk. Klik Tampilkan Statistik untuk melihat jumlah pekerjaan yang menunggu.','Seperti papan pengumuman di meja kerjamu: ada berapa surat yang belum dibaca atau belum ditandatangani.','Klik kotak angkanya, kamu langsung dibawa ke daftar suratnya.'],
 unit:['Mendaftarkan bagian-bagian di kantor.','Bidang Umum, Bidang Keuangan.','Tambah Baru, isi nama dan singkatannya, Simpan. Dibuat paling awal, karena jabatan menempel ke unit kerja.'],
-logo:['Memasang logo kantor yang tampil di Beranda.','Seperti memasang papan nama kantor.','Browse, pilih gambar, Simpan.'],
+logo:['Memasang logo kantor yang tampil di Beranda.','Seperti memasang papan nama kantor.','Klik kotak unggah, pilih gambar, Simpan.'],
 jabatan:['Mendaftarkan nama jabatan.','Staf Administrasi, Kepala Bidang Umum.','Tambah Baru, isi nama jabatan dan unit kerjanya, Simpan. Dibuat sebelum akun, karena setiap akun butuh jabatan.'],
 akun:['Membuat akun pegawai dan mengatur hak aksesnya.','Seperti membuat kartu pegawai: siapa orangnya, jabatannya apa, boleh masuk ke ruangan mana.','Tambah Baru untuk pegawai baru. Ikon pensil untuk mengubah, misalnya memberi hak akses kedua.'],
 umum:['Tempat membaca pengumuman untuk pengguna.','Seperti mading kantor.','Tinggal dibaca.'],
