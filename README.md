@@ -6,7 +6,7 @@ Langsung jalan di browser laptop atau HP, tanpa akun dan tanpa memasang apa pun.
 
 Latihan memakai alur surat dan arsip kantor pemerintah, dengan 7 peran, 13 misi, dan panduan lengkap. Setiap misi punya surat atau dokumen contoh yang bisa dibaca. Ada juga tanya jawab per peran yang jalan tanpa AI dan tanpa internet.
 
-Lewat **Belajar per akses**, kamu bisa memilih satu akses atau lebih, lalu membaca fungsi setiap menunya, lengkap dengan isian, tombol, dan latihannya. Penjelasan di dalam aplikasi dan daftar misi bisa ditampilkan atau disembunyikan.
+Lewat **Belajar per akses**, kamu mengisi nama dan mencentang akses yang mau dipelajari, lalu langsung masuk ke simulasinya. Surat, tugas, dan misinya menyesuaikan akses itu. Penjelasan tiap halaman punya tiga pilihan (Mati, Singkat, Detail), dan daftar misi bisa disembunyikan.
 
 **Ini bukan aplikasi resmi.** Aplikasi aslinya, SRIKANDI, dibuat oleh Arsip Nasional Republik Indonesia (ANRI) bersama Kementerian PANRB, Kementerian Kominfo (sekarang Komdigi), dan BSSN. Semua nama dan surat di sini hanya contoh. Jangan masukkan data asli.
 
